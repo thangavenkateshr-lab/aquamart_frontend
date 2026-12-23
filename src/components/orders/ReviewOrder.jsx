@@ -17,8 +17,6 @@ import { getAllCarts } from "../../actions/cartAction";
 import { addressGet } from "../../actions/addressAction";
 import { orderCreate } from "../../actions/orderAction";
 
-import MetaData from "../layouts/MetaData";
-
 
 const ReviewOrder = () => {
 
@@ -243,10 +241,6 @@ const ReviewOrder = () => {
   return (
 
     <div className="min-h-screen bg-gray-50 px-4 pb-12 pt-28 sm:px-6 lg:px-10">
-
-      <MetaData title="Checkout - Review Order" />
-
-
       <div className="mx-auto max-w-7xl">
 
 

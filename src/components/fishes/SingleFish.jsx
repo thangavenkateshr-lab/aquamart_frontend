@@ -225,7 +225,7 @@ export const SingleFish = () => {
                             </div>
                         </div>
                         <button disabled={fish?.stock <= 0} onClick={() =>AddToCart(fish._id)} className="w-full sm:w-auto mt-8 bg-orange-500 hover:bg-orange-600 disabled:bg-gray-700 disabled:text-gray-500 text-white font-semibold px-8 py-4 rounded-xl transition duration-300">Add to Cart</button>
-                        <button disabled={fish?.isAvailable !== "available"} onClick={() => AddToWishList(fish._id)} className="w-full sm:w-auto mt-8 bg-pink-400 hover:bg-pink-500 disabled:bg-gray-700 disabled:text-gray-500 text-white font-semibold px-8 py-4 rounded-xl transition duration-300 flex flex-row gap-1 items-center justify-center"><FaHeart/><span>Add to Wishlist</span></button>
+                        <button disabled={fish?.stock <= 0} onClick={() => AddToWishList(fish._id)} className="w-full sm:w-auto mt-8 bg-pink-400 hover:bg-pink-500 disabled:bg-gray-700 disabled:text-gray-500 text-white font-semibold px-8 py-4 rounded-xl transition duration-300 flex flex-row gap-1 items-center justify-center"><FaHeart/><span>Add to Wishlist</span></button>
                     </div>
                 </div>
                 <div className="mt-16 border-t border-gray-800 pt-12">

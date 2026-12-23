@@ -13,7 +13,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
 import { getAllCarts } from "../../actions/cartAction";
-import MetaData from "../layouts/MetaData";
 import { addressCreate } from "../../actions/addressAction";
 
 const AddressCheckout = () => {
@@ -83,7 +82,7 @@ const AddressCheckout = () => {
     });
   };
 
-  const subtotal = carts?.reduce((total, item) => { return total + item.food.price * item.quantity; }, 0) || 0;
+  const subtotal = carts?.reduce((total, item) => { return total + item.fish.price * item.quantity; }, 0) || 0;
   const shippingFee = subtotal >= 500 ? 0 : 40;
   const totalAmount = subtotal + shippingFee;
 
@@ -135,139 +134,73 @@ const AddressCheckout = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 px-4 pb-12 pt-28 sm:px-6 lg:px-10">
-
-      <MetaData title="Checkout - Address" />
-
       <div className="mx-auto max-w-7xl">
-
-        {/* =================================
-            TOP TITLE
-        ================================= */}
-
         <div className="mb-8">
-
           <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">
             Checkout
           </h1>
-
           <p className="mt-2 text-sm text-gray-500">
             Complete your order step by step
           </p>
-
         </div>
-
-        {/* =================================
-            STEPPER
-        ================================= */}
-
         <div className="mb-10 flex items-center justify-center">
-
-          {/* STEP 1 */}
-
           <div className="flex items-center">
-
             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-red-600 text-white shadow-md">
               <HiOutlineMapPin className="text-xl" />
             </div>
-
             <div className="ml-2 hidden sm:block">
-
               <p className="text-sm font-bold text-red-600">
                 Step 1
               </p>
-
               <p className="text-xs text-gray-500">
                 Address
               </p>
-
             </div>
-
           </div>
-
-          {/* LINE */}
-
           <div className="mx-3 h-0.5 w-12 bg-gray-200 sm:mx-6 sm:w-24" />
-
-          {/* STEP 2 */}
-
           <div className="flex items-center">
-
             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gray-200 text-gray-400">
               <HiOutlineCreditCard className="text-xl" />
             </div>
-
             <div className="ml-2 hidden sm:block">
-
               <p className="text-sm font-semibold text-gray-400">
                 Step 2
               </p>
-
               <p className="text-xs text-gray-400">
                 Payment
               </p>
-
             </div>
-
           </div>
-
-          {/* LINE */}
-
           <div className="mx-3 h-0.5 w-12 bg-gray-200 sm:mx-6 sm:w-24" />
-
-          {/* STEP 3 */}
-
           <div className="flex items-center">
-
             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gray-200 text-gray-400">
               <HiOutlineClipboardDocumentCheck className="text-xl" />
             </div>
-
             <div className="ml-2 hidden sm:block">
-
               <p className="text-sm font-semibold text-gray-400">
                 Step 3
               </p>
-
               <p className="text-xs text-gray-400">
                 Review
               </p>
-
             </div>
-
           </div>
-
         </div>
-
-        {/* =================================
-            MAIN CONTENT
-        ================================= */}
-
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_380px]">
-
-          {/* =================================
-              LEFT - ADDRESS
-          ================================= */}
-
           <div className="rounded-2xl bg-white p-5 shadow-sm sm:p-7">
-
             <div className="mb-7 flex items-center gap-3">
-
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-red-600">
                 <HiOutlineMapPin className="text-2xl" />
               </div>
-
               <div>
-
                 <h2 className="text-xl font-bold text-gray-900 sm:text-2xl">
                   Delivery Address
                 </h2>
-
                 <p className="text-sm text-gray-500">
                   Where should we deliver your order?
                 </p>
               </div>
             </div>
-
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <label className="mb-2 block text-sm font-semibold text-gray-700">Full Address</label>
@@ -284,7 +217,6 @@ const AddressCheckout = () => {
                 <label className="mb-2 block text-sm font-semibold text-gray-700">
                   State
                 </label>
-
                 <input
                   type="text"
                   name="state"
@@ -293,17 +225,11 @@ const AddressCheckout = () => {
                   placeholder="Tamil Nadu"
                   className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
                 />
-
               </div>
-
-              {/* DISTRICT */}
-
               <div>
-
                 <label className="mb-2 block text-sm font-semibold text-gray-700">
                   District
                 </label>
-
                 <input
                   type="text"
                   name="district"
@@ -312,17 +238,11 @@ const AddressCheckout = () => {
                   placeholder="Chennai"
                   className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
                 />
-
               </div>
-
-              {/* CITY */}
-
               <div>
-
                 <label className="mb-2 block text-sm font-semibold text-gray-700">
                   City
                 </label>
-
                 <input
                   type="text"
                   name="city"
@@ -332,7 +252,6 @@ const AddressCheckout = () => {
                   className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
                 />
               </div>
-
               <div>
                 <label className="mb-2 block text-sm font-semibold text-gray-700">Postal Code</label>
                 <input
@@ -354,7 +273,6 @@ const AddressCheckout = () => {
                 <HiOutlineArrowLeft />
                 Back to Cart
               </button>
-
               <button
                 onClick={handleContinue}
                 className="flex items-center gap-2 rounded-xl bg-red-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 active:scale-95"
@@ -362,10 +280,8 @@ const AddressCheckout = () => {
                 Continue
                 <HiOutlineArrowRight className="text-lg" />
               </button>
-
             </div>
           </div>
-
           <div className="h-fit rounded-2xl bg-white p-5 shadow-sm lg:sticky lg:top-28">
             <div className="mb-5 flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -374,24 +290,23 @@ const AddressCheckout = () => {
               </div>
               <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-600">{carts.length} Items</span>
             </div>
-
             <div className="max-h-96 space-y-4 overflow-y-auto pr-1">
               {carts.map((item) => (
                 <div key={item._id} className="flex gap-3">
                   {/* IMAGE */}
                   <div className="relative shrink-0">
-                    <img src={item.food.images?.[0]?.url} alt={item.food.name} className="h-16 w-16 rounded-xl object-cover"/>
+                    <img src={item.fish.images?.[0]?.url} alt={item.fish.name} className="h-16 w-16 rounded-xl object-cover"/>
                     <span className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-red-600 text-xs font-bold text-white">{item.quantity}</span>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="truncate text-sm font-semibold text-gray-900">{item.food.name}</h3>
-                    <p className="mt-1 text-xs text-gray-500">₹{item.food.price} × {item.quantity}</p>
+                    <h3 className="truncate text-sm font-semibold text-gray-900">{item.fish.name}</h3>
+                    <p className="mt-1 text-xs text-gray-500">₹{item.fish.price} × {item.quantity}</p>
                   </div>
                   <div className="shrink-0">
                     <p className="text-sm font-bold text-gray-900">
                       ₹
                       {(
-                        item.food.price *
+                        item.fish.price *
                         item.quantity
                       ).toFixed(2)}
                     </p>

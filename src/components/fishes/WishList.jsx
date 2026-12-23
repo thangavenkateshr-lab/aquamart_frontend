@@ -78,7 +78,7 @@ export default function Wishlist() {
                         </h1>
 
                         <p className="mt-2 text-sm text-gray-400">
-                            Save your favorite foods and shop them whenever you want.
+                            Save your favorite fishs and shop them whenever you want.
                         </p>
                     </div>
 
@@ -99,15 +99,15 @@ export default function Wishlist() {
 
                         {wishLists.map((wishList) => (
                             <div
-                                onClick={() => nav(`/food/${wishList.food._id}`)}
+                                onClick={() => nav(`/fish/${wishList.fish._id}`)}
                                 key={wishList._id}
                                 className="group overflow-hidden rounded-2xl border border-white/10 bg-white/7 shadow-xl shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/10"
                             >
 
                                 <div className="relative aspect-square overflow-hidden bg-gray-900">
                                     <img
-                                        src={wishList?.food?.images?.[0].url}
-                                        alt={wishList?.food?.name}
+                                        src={wishList?.fish?.images?.[0].url}
+                                        alt={wishList?.fish?.name}
                                         className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                                     />
 
@@ -130,27 +130,27 @@ export default function Wishlist() {
                                             />
 
                                             <span className="text-xs font-semibold text-green-400">
-                                                {wishList?.food?.ratings}
+                                                {wishList?.fish?.ratings}
                                             </span>
                                         </div>
 
                                         <span className="text-xs text-gray-500">
-                                            ({wishList?.food?.noOfReviews} reviews)
+                                            ({wishList?.fish?.noOfReviews} reviews)
                                         </span>
                                     </div>
 
                                     <h2 className="line-clamp-2 min-h-12 text-[15px] font-semibold leading-6 text-gray-100">
-                                        {wishList?.food?.name}
+                                        {wishList?.fish?.name}
                                     </h2>
 
                                     <div className="mt-3 flex items-center gap-2">
                                         <span className="text-xl font-bold">
-                                            ₹{wishList?.food?.price.toLocaleString("en-IN")}
+                                            ₹{wishList?.fish?.price.toLocaleString("en-IN")}
                                         </span>
                                     </div>
 
                                     <div className="mt-2">
-                                        {wishList?.food?.stock ? (
+                                        {wishList?.fish?.stock ? (
                                             <span className="text-xs font-medium text-emerald-400">
                                                 ● In Stock
                                             </span>
@@ -163,16 +163,16 @@ export default function Wishlist() {
 
                                     <div className="mt-5 flex gap-2">
                                         <button
-                                            disabled={!wishList?.food?.stock}
+                                            disabled={!wishList?.fish?.stock}
                                             className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-semibold transition ${
-                                                wishList?.food?.stock
+                                                wishList?.fish?.stock
                                                     ? "bg-white text-gray-950 hover:bg-gray-200"
                                                     : "cursor-not-allowed bg-gray-800 text-gray-500"
                                             }`}
                                         >
                                             <FaShoppingCart size={17} />
 
-                                            {wishList?.food?.stock
+                                            {wishList?.fish?.stock
                                                 ? "Add to Cart"
                                                 : "Out of Stock"}
                                         </button>
@@ -216,7 +216,7 @@ export default function Wishlist() {
                             onClick={() => nav("/menu")}
                             className="mt-6 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-gray-950 transition hover:bg-gray-200"
                         >
-                            Explore Foods
+                            Explore fishs
                         </button>
 
                     </div>

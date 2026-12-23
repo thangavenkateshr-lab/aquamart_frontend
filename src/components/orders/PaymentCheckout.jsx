@@ -9,12 +9,9 @@ import {
   HiOutlineShoppingBag,
   HiOutlineBanknotes,
 } from "react-icons/hi2";
-
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
-
 import { getAllCarts } from "../../actions/cartAction";
-import MetaData from "../layouts/MetaData";
 
 const PaymentCheckout = () => {
   const dispatch = useDispatch();
@@ -33,21 +30,9 @@ const PaymentCheckout = () => {
     (state) => state.authState
   );
 
-  // =========================
-  // ADDRESS FROM PREVIOUS PAGE
-  // =========================
-
   const address = location.state?.address;
 
-  // =========================
-  // PAYMENT
-  // =========================
-
   const [paymentMethod, setPaymentMethod] = useState("");
-
-  // =========================
-  // GET CART
-  // =========================
 
   useEffect(() => {
     if (isAuthenticate) {
@@ -55,10 +40,6 @@ const PaymentCheckout = () => {
     }
   }, [dispatch, isAuthenticate]);
 
-  // =========================
-  // IF USER DIRECTLY OPENS
-  // PAYMENT PAGE
-  // =========================
 
   useEffect(() => {
     if (!address) {
@@ -68,10 +49,6 @@ const PaymentCheckout = () => {
     }
   }, [address, navigate]);
 
-  // =========================
-  // CART CALCULATION
-  // =========================
-
   const subtotal =
     carts?.reduce((total, item) => {
       return total + item.food.price * item.quantity;
@@ -80,10 +57,6 @@ const PaymentCheckout = () => {
   const shippingFee = subtotal >= 500 ? 0 : 40;
 
   const totalAmount = subtotal + shippingFee;
-
-  // =========================
-  // CONTINUE
-  // =========================
 
   const handleContinue = () => {
     if (!paymentMethod) {
@@ -99,26 +72,17 @@ const PaymentCheckout = () => {
     });
   };
 
-  // =========================
-  // LOGIN
-  // =========================
-
   if (!isAuthenticate) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
-
         <div className="text-center">
-
           <HiOutlineShoppingBag className="mx-auto text-6xl text-gray-300" />
-
           <h2 className="mt-4 text-2xl font-bold text-gray-900">
             Please Login
           </h2>
-
           <p className="mt-2 text-gray-500">
             Login to continue your order.
           </p>
-
           <button
             onClick={() => navigate("/login")}
             className="mt-5 rounded-xl bg-red-600 px-6 py-3 font-semibold text-white hover:bg-red-700"
@@ -146,180 +110,100 @@ const PaymentCheckout = () => {
     );
   }
 
-  // =========================
-  // EMPTY CART
-  // =========================
-
   if (!carts || carts.length === 0) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-
         <div className="text-center">
-
           <HiOutlineShoppingBag className="mx-auto text-6xl text-gray-300" />
-
           <h2 className="mt-4 text-2xl font-bold text-gray-900">
             Your Cart is Empty
           </h2>
-
           <button
             onClick={() => navigate("/")}
             className="mt-5 rounded-xl bg-red-600 px-6 py-3 font-semibold text-white"
           >
             Continue Shopping
           </button>
-
         </div>
-
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-gray-50 px-4 pb-12 pt-28 sm:px-6 lg:px-10">
-
-      <MetaData title="Checkout - Payment" />
-
       <div className="mx-auto max-w-7xl">
-
-        {/* =================================
-            HEADER
-        ================================= */}
-
         <div className="mb-8">
-
           <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">
             Checkout
           </h1>
-
           <p className="mt-2 text-sm text-gray-500">
             Complete your order step by step
           </p>
-
         </div>
 
-        {/* =================================
-            STEPPER
-        ================================= */}
-
         <div className="mb-10 flex items-center justify-center">
-
-          {/* ADDRESS */}
-
           <div className="flex items-center">
-
             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-green-500 text-white shadow-md">
               <HiOutlineCheckCircle className="text-xl" />
             </div>
-
             <div className="ml-2 hidden sm:block">
-
               <p className="text-sm font-bold text-green-600">
                 Step 1
               </p>
-
               <p className="text-xs text-gray-500">
                 Address
               </p>
-
             </div>
-
           </div>
 
-          {/* LINE */}
-
           <div className="mx-3 h-[2px] w-12 bg-green-500 sm:mx-6 sm:w-24" />
-
-          {/* PAYMENT */}
-
           <div className="flex items-center">
 
             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-red-600 text-white shadow-md">
               <HiOutlineCreditCard className="text-xl" />
             </div>
-
             <div className="ml-2 hidden sm:block">
-
               <p className="text-sm font-bold text-red-600">
                 Step 2
               </p>
-
               <p className="text-xs text-gray-500">
                 Payment
               </p>
-
             </div>
-
           </div>
-
-          {/* LINE */}
-
           <div className="mx-3 h-[2px] w-12 bg-gray-200 sm:mx-6 sm:w-24" />
-
-          {/* REVIEW */}
-
           <div className="flex items-center">
-
             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gray-200 text-gray-400">
               <HiOutlineClipboardDocumentCheck className="text-xl" />
             </div>
-
             <div className="ml-2 hidden sm:block">
-
               <p className="text-sm font-semibold text-gray-400">
                 Step 3
               </p>
-
               <p className="text-xs text-gray-400">
                 Review
               </p>
-
             </div>
-
           </div>
-
         </div>
 
-        {/* =================================
-            MAIN
-        ================================= */}
-
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_380px]">
-
-          {/* =================================
-              LEFT - PAYMENT
-          ================================= */}
-
           <div className="rounded-2xl bg-white p-5 shadow-sm sm:p-7">
-
             <div className="mb-8 flex items-center gap-3">
-
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-red-600">
                 <HiOutlineCreditCard className="text-2xl" />
               </div>
-
               <div>
-
                 <h2 className="text-xl font-bold text-gray-900 sm:text-2xl">
                   Payment Method
                 </h2>
-
                 <p className="text-sm text-gray-500">
                   Choose how you want to pay
                 </p>
-
               </div>
-
             </div>
 
-            {/* =================================
-                PAYMENT OPTIONS
-            ================================= */}
-
             <div className="space-y-4">
-
-              {/* COD */}
-
               <button
                 type="button"
                 onClick={() =>

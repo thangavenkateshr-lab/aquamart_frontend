@@ -15,6 +15,11 @@ import { useEffect } from "react";
 import Profile from './components/users/Profile';
 import Cart from './components/fishes/Cart';
 import Wishlist from './components/fishes/WishList';
+import AddressCheckout from "./components/orders/AddressCheckout";
+import PaymentCheckout from "./components/orders/PaymentCheckout";
+import ReviewOrder from "./components/orders/ReviewOrder";
+import OrdersLayout from "./components/orders/OrdersLayout";
+import OrderSuccess from "./components/orders/OrderSuccess";
 function App(){
   useEffect(() => {
     store.dispatch(myProfile());
@@ -35,8 +40,16 @@ function App(){
       <Route path='/myProfile' element={<Profile/>}/>
       <Route path='/cart' element={<Cart/>}/>
       </Route>
+
       <Route path='/wishlist' element={<Wishlist/>}/>
-      <Route element={<></>}></Route>
+
+      <Route path="/checkout" element={<OrdersLayout/>}>
+      <Route path="/checkout/address" element={<AddressCheckout />}/>
+      {/* <Route path="/checkout/payment" element={<PaymentCheckout />}/>
+      <Route path="/checkout/review" element={<ReviewOrder />}/> */}
+      </Route>
+
+      <Route path="/order-success/:id" element={<OrderSuccess />}/>
     </Routes>
     </BrowserRouter>
   )

@@ -3,6 +3,7 @@ import { assets } from '../../assets/assets'
 import { useDispatch, useSelector } from 'react-redux'
 import { useEffect } from 'react';
 import AllFishes from './AllFishes';
+import MetaData from '../layouts/MetaData';
 export const Menu = () => {
   const dispatch = useDispatch()
   useEffect(() => {
@@ -12,7 +13,7 @@ export const Menu = () => {
   const { loading, fishes } = useSelector((state) => state.fishesState);
     return (
     <div className="min-h-screen">
-      {/* Hero Banner */}
+      <MetaData title={'Menu'}/>
       <div className="relative w-full h-32 sm:h-40 md:h-52 lg:h-64 overflow-hidden rounded-b-2xl">
         <img
           src={assets.bg1}

@@ -66,7 +66,7 @@ const Header = () => {
                 scrolled
                   ? "bg-white text-blue-500"
                   : "bg-white text-blue-700"
-              }`}><HiOutlineShoppingBag /></span><span>View Cart (<span>0</span>)</span></p>
+              }`}><HiOutlineShoppingBag /></span><span>View Cart</span></p>
           {isAuthenticate ? <p className="font-semibold cursor-pointer hover:text-blue-500 transition-colors" onClick={() => nav('/myProfile')}>Profile</p> :<p onClick={() => nav('/login')} className="font-semibold cursor-pointer hover:text-blue-500 transition-colors">Login</p>}
         </div>
 

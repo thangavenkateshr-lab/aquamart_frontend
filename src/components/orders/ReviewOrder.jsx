@@ -489,35 +489,23 @@ const ReviewOrder = () => {
             {/* ITEMS */}
 
             <div className="rounded-2xl bg-white p-5 shadow-sm sm:p-6">
-
               <div className="mb-5 flex items-center gap-3">
-
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-red-600">
-
                   <HiOutlineShoppingBag className="text-xl" />
-
                 </div>
-
-
                 <div>
-
                   <h2 className="font-bold text-gray-900">
                     Order Items
                   </h2>
-
                   <p className="text-xs text-gray-500">
                     {carts.length} different items
                   </p>
-
                 </div>
-
               </div>
 
 
               <div className="space-y-4">
-
                 {carts.map((item) => (
-
                   <div
                     key={item._id}
                     className="flex gap-4 border-b border-gray-100 pb-4 last:border-0 last:pb-0"
@@ -552,90 +540,56 @@ const ReviewOrder = () => {
                           item.fish.price *
                           item.quantity
                         ).toFixed(2)}
-
                       </p>
-
                     </div>
-
                   </div>
-
                 ))}
-
               </div>
-
             </div>
-
           </div>
 
 
           {/* RIGHT SUMMARY */}
-
           <div className="h-fit lg:sticky lg:top-28">
-
             <div className="rounded-2xl bg-white p-5 shadow-sm sm:p-6">
-
-
               <div className="mb-6 flex items-center gap-2">
-
                 <HiOutlineClipboardDocumentCheck className="text-xl text-red-600" />
-
                 <h2 className="text-lg font-bold text-gray-900">
                   Order Summary
                 </h2>
-
               </div>
-
-
               <div className="space-y-4">
-
-
                 <div className="flex justify-between text-sm">
-
                   <span className="text-gray-500">
                     Subtotal
                   </span>
-
                   <span className="font-medium text-gray-900">
                     ₹{subtotal.toFixed(2)}
                   </span>
-
                 </div>
 
 
                 <div className="flex justify-between text-sm">
-
                   <span className="text-gray-500">
                     Delivery Fee
                   </span>
-
                   <span className="font-semibold text-green-600">
-
                     {shippingFee === 0
                       ? "FREE"
                       : `₹${shippingFee}`}
-
                   </span>
-
                 </div>
 
-
                 <div className="border-t border-dashed border-gray-200 pt-4">
-
                   <div className="flex items-center justify-between">
-
                     <span className="text-lg font-bold text-gray-900">
                       Total
                     </span>
-
                     <span className="text-2xl font-bold text-red-600">
                       ₹{totalAmount.toFixed(2)}
                     </span>
-
                   </div>
-
                 </div>
-
-
               </div>
 
 
@@ -646,46 +600,26 @@ const ReviewOrder = () => {
                 disabled={placingOrder || orderLoading}
                 className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-4 font-bold text-white shadow-lg transition hover:bg-red-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
               >
-
                 {placingOrder || orderLoading ? (
-
                   "Placing Order..."
-
                 ) : (
-
                   <>
-
                     <HiOutlineLockClosed className="text-lg" />
-
                     Place Order
-
                   </>
-
                 )}
-
               </button>
-
-
               <p className="mt-4 text-center text-xs leading-5 text-gray-400">
 
                 By placing your order, you agree to our
                 terms and conditions.
-
               </p>
-
-
             </div>
-
           </div>
-
         </div>
-
       </div>
-
     </div>
-
   );
-
 };
 
 

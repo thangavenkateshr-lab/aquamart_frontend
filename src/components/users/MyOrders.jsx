@@ -3,6 +3,7 @@ import { HiOutlineShoppingBag, HiOutlineMapPin, HiOutlineCreditCard, HiOutlineCa
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { ordersGet } from "../../actions/orderAction";
+import MetaData from "../layouts/MetaData";
 
 const MyOrders = () => {
   const navigate = useNavigate();
@@ -46,10 +47,10 @@ const MyOrders = () => {
       case "Out for delivery":
         return {
           icon: HiOutlineTruck,
-          bg: "bg-orange-500/10",
-          text: "text-orange-400",
-          border: "border-orange-400/20",
-          dot: "bg-orange-400",
+          bg: "bg-blue-500/10",
+          text: "text-blue-400",
+          border: "border-blue-400/20",
+          dot: "bg-blue-400",
         };
 
       case "Delivered":
@@ -109,8 +110,8 @@ const MyOrders = () => {
         <div className="fixed inset-0 bg-black/75" />
         <div className="relative z-10 flex min-h-screen items-center justify-center px-4">
           <div className="w-full max-w-md rounded-3xl border border-white/10 bg-white/10 p-8 text-center shadow-2xl backdrop-blur-2xl sm:p-10">
-            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-orange-500/10">
-              <HiOutlineShoppingBag className="text-4xl text-orange-400" />
+            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-blue-500/10">
+              <HiOutlineShoppingBag className="text-4xl text-blue-400" />
             </div>
             <h2 className="mt-6 text-2xl font-bold text-white">Login to view your orders</h2>
             <p className="mt-3 text-sm leading-6 text-gray-400">
@@ -149,7 +150,7 @@ const MyOrders = () => {
         <div className="fixed inset-0 bg-black/80" />
         <div className="relative z-10 flex min-h-screen items-center justify-center">
           <div className="text-center">
-            <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-white/20 border-t-orange-500" />
+            <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-white/20 border-t-blue-500" />
             <p className="mt-5 text-sm text-gray-300">Loading your orders...</p>
           </div>
         </div>
@@ -182,35 +183,26 @@ const MyOrders = () => {
 
   return (
     <div className="relative min-h-screen overflow-hidden">
-
-
-      {/* BACKGROUND */}
-
+      <MetaData title={'My-Orders'}/>
       <div
         className="fixed inset-0 bg-cover bg-center bg-no-repeat"
         style={{
           backgroundImage: "url('/order.png')",
         }}
       />
-
       <div className="fixed inset-0 bg-black/75" />
-
       <div className="fixed inset-0 bg-linear-to-b from-black/30 via-black/10 to-black/60" />
-      {/* CONTENT */}
-
       <main className="relative z-10 min-h-screen px-4 pb-16 pt-28 sm:px-6 md:pt-32 lg:px-10">
         <div className="mx-auto max-w-6xl">
-          {/* HEADER */}
-
           <div className="mb-8">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
               <div>
                 <div className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#ff7900] text-white shadow-lg shadow-orange-900/30">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#ff7900] text-white shadow-lg shadow-blue-900/30">
                     <HiOutlineShoppingBag className="text-2xl" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-orange-400 sm:text-sm">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-400 sm:text-sm">
                       Your account
                     </p>
                     <h1 className="mt-1 text-3xl font-bold text-white sm:text-4xl">
@@ -238,7 +230,7 @@ const MyOrders = () => {
                     </p>
                   </div>
                   <div className="hidden sm:block">
-                    <HiOutlineClipboardDocumentCheck className="text-3xl text-orange-400" />
+                    <HiOutlineClipboardDocumentCheck className="text-3xl text-blue-400" />
                   </div>
                 </div>
               </div>
@@ -278,7 +270,7 @@ const MyOrders = () => {
 
                         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10">
 
-                          <HiOutlineClipboardDocumentCheck className="text-xl text-orange-400" />
+                          <HiOutlineClipboardDocumentCheck className="text-xl text-blue-400" />
 
                         </div>
 
@@ -340,7 +332,7 @@ const MyOrders = () => {
                             Total Amount
                           </p>
 
-                          <p className="mt-1 text-2xl font-bold text-orange-400">
+                          <p className="mt-1 text-2xl font-bold text-blue-400">
                             ₹{Number(order.totalAmount).toFixed(2)}
                           </p>
 
@@ -358,15 +350,9 @@ const MyOrders = () => {
                           ) : (
                             <HiOutlineChevronDown className="text-lg" />
                           )}
-
                         </button>
-
                       </div>
-
                     </div>
-
-                    {/* FOOD PREVIEW */}
-
                     <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-5">
 
                       <div className="flex min-w-0 items-center">
@@ -407,7 +393,7 @@ const MyOrders = () => {
                         onClick={() =>
                           toggleOrder(order._id)
                         }
-                        className="hidden items-center gap-2 text-sm font-semibold text-orange-400 transition hover:text-orange-300 sm:flex"
+                        className="hidden items-center gap-2 text-sm font-semibold text-blue-400 transition hover:text-blue-300 sm:flex"
                       >
 
                         <HiOutlineEye />
@@ -513,13 +499,13 @@ const MyOrders = () => {
 
                           <div className="flex items-center gap-3">
 
-                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10">
 
                               {order.paymentMethod ===
                               "Cash on delivery" ? (
-                                <HiOutlineBanknotes className="text-lg text-orange-400" />
+                                <HiOutlineBanknotes className="text-lg text-blue-400" />
                               ) : (
-                                <HiOutlineCreditCard className="text-lg text-orange-400" />
+                                <HiOutlineCreditCard className="text-lg text-blue-400" />
                               )}
 
                             </div>
@@ -554,7 +540,7 @@ const MyOrders = () => {
                                     : order.paymentStatus ===
                                       "Failed"
                                     ? "bg-red-400"
-                                    : "bg-orange-400"
+                                    : "bg-blue-400"
                                 }`}
                               />
 
@@ -566,7 +552,7 @@ const MyOrders = () => {
                                     : order.paymentStatus ===
                                       "Failed"
                                     ? "text-red-400"
-                                    : "text-orange-400"
+                                    : "text-blue-400"
                                 }`}
                               >
                                 {order.paymentStatus}
@@ -577,8 +563,8 @@ const MyOrders = () => {
 
                         <div className="rounded-2xl border border-white/10 bg-white/5 p-5 lg:col-span-2">
                           <div className="flex items-start gap-3">
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-500/10">
-                              <HiOutlineMapPin className="text-lg text-orange-400" />
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/10">
+                              <HiOutlineMapPin className="text-lg text-blue-400" />
                             </div>
                             <div className="min-w-0">
                               <h3 className="font-bold text-white">Delivery Address</h3>
@@ -602,9 +588,9 @@ const MyOrders = () => {
 
                           <div className="flex items-center gap-3">
 
-                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10">
 
-                              <HiOutlineCreditCard className="text-lg text-orange-400" />
+                              <HiOutlineCreditCard className="text-lg text-blue-400" />
 
                             </div>
 
@@ -654,7 +640,7 @@ const MyOrders = () => {
                                   Total
                                 </span>
 
-                                <span className="text-lg font-bold text-orange-400">
+                                <span className="text-lg font-bold text-blue-400">
                                   ₹{Number(order.totalAmount).toFixed(2)}
                                 </span>
 
@@ -728,9 +714,9 @@ const MyOrders = () => {
 
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
 
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-500/10">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-500/10">
 
-                <HiOutlineTruck className="text-xl text-orange-400" />
+                <HiOutlineTruck className="text-xl text-blue-400" />
 
               </div>
 

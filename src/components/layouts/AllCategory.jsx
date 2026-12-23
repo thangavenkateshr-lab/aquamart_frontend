@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import MetaData from "./MetaData";
 
 const categories = [
   {
@@ -104,6 +105,7 @@ const AllCategory = () => {
 
   return (
     <section className="w-full bg-[#0f0f0f] px-4 sm:px-6 md:px-10 lg:px-16 xl:px-20 py-16 sm:py-20">
+      <MetaData title={'Categories'}/>
       <div className="max-w-7xl mx-auto mb-10 sm:mb-12 text-center">
         <p className="text-cyan-400 text-xs sm:text-sm font-semibold uppercase tracking-[0.3em] mb-3">
           Explore Our Collection

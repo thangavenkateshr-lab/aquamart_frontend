@@ -3,6 +3,7 @@ import { HiOutlineMinus, HiOutlinePlus, HiOutlineTrash, HiOutlineLockClosed, HiO
 import { useDispatch, useSelector } from "react-redux";
 import { deleteCarts, getAllCarts, updateCartsQuantity } from "../../actions/cartAction";
 import { useNavigate } from "react-router-dom";
+import MetaData from "../layouts/MetaData";
 
 const Cart = () => {
   const nav = useNavigate();
@@ -39,6 +40,7 @@ const Cart = () => {
 
   return (
     <div className="relative w-full min-h-screen bg-[url('/login.png')] bg-cover bg-center bg-fixed px-4 sm:px-6 md:px-10 lg:px-16 xl:px-20 pt-28 md:pt-32 pb-12">
+      <MetaData title={'Cart'}/>
       <div className="absolute inset-0 bg-black/60"></div>
       <div className="relative max-w-7xl mx-auto">
         <div className="mb-8">

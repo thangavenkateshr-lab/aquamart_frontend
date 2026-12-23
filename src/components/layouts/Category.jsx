@@ -2,16 +2,12 @@ import { useNavigate } from "react-router-dom";
 
 const Category = () => {
     const nav = useNavigate();
-
     return (
         <section className="bg-cyan-50 px-4 sm:px-6 md:px-10 lg:px-16 xl:px-20 py-8 md:py-12">
-
-            {/* Header */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                 <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
                     Popular Categories
                 </h2>
-
                 <p
                     className="font-semibold text-base sm:text-lg md:text-xl text-cyan-700 cursor-pointer hover:text-cyan-900 transition-colors"
                     onClick={() => nav("/categories")}
@@ -19,7 +15,6 @@ const Category = () => {
                     View All
                 </p>
             </div>
-
             <div className="mt-5 md:mt-7 flex flex-col md:flex-row gap-2 md:gap-3 w-full">
 
                 {/* LEFT - FIGHTER FISH */}
@@ -50,8 +45,6 @@ const Category = () => {
 
                 {/* RIGHT */}
                 <div className="w-full md:w-1/2 h-auto md:h-96 lg:h-130 flex flex-col gap-2 md:gap-3">
-
-                    {/* GOLDEN FISH */}
                     <div
                         onClick={() => nav("/category/Goldfish")}
                         className="w-full h-56 sm:h-64 md:h-1/2 overflow-hidden rounded-xl group relative cursor-pointer"

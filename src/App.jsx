@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { HelmetProvider } from "react-helmet-async";
 import { Home } from './components/Home';
 import { UserLayout } from './components/UserLayout';
 import AllCategory from './components/layouts/AllCategory';
@@ -30,6 +31,7 @@ function App(){
     store.dispatch(myProfile());
   }, [])
   return (
+    <HelmetProvider>
     <BrowserRouter>
     <ToastContainer />
     <Routes>
@@ -62,6 +64,7 @@ function App(){
       <Route path="/order-success/:id" element={<OrderSuccess />}/>
     </Routes>
     </BrowserRouter>
+    </HelmetProvider>
   )
 }
 

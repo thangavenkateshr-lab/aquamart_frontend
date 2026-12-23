@@ -55,8 +55,8 @@ function App(){
 
       <Route path="/checkout" element={<OrdersLayout/>}>
       <Route path="/checkout/address" element={<AddressCheckout />}/>
-      {/* <Route path="/checkout/payment" element={<PaymentCheckout />}/>
-      <Route path="/checkout/review" element={<ReviewOrder />}/> */}
+      <Route path="/checkout/payment" element={<PaymentCheckout />}/>
+      <Route path="/checkout/review" element={<ReviewOrder />}/>
       </Route>
 
       <Route path="/order-success/:id" element={<OrderSuccess />}/>

@@ -111,7 +111,7 @@ const ReviewOrder = () => {
   }, [orderError]);
 
   const subtotal = carts?.reduce((total, item) => {
-        return total + item.food.price * item.quantity;
+        return total + item.fish.price * item.quantity;
       }, 0) || 0;
   const shippingFee = subtotal >= 500 ? 0 : 40;
   const totalAmount = subtotal + shippingFee;
@@ -140,7 +140,7 @@ const ReviewOrder = () => {
       const orderData = {
         address: address._id,
         items: carts.map((item) => ({
-          product: item.food._id,
+          product: item.fish._id,
           quantity: item.quantity,
         })),
         subtotal: subtotal,
@@ -157,7 +157,6 @@ const ReviewOrder = () => {
     }
   };
 
-
   if (!isAuthenticate) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-gray-100 px-4">
@@ -166,11 +165,9 @@ const ReviewOrder = () => {
           <h2 className="mt-4 text-2xl font-bold text-gray-900">
             Please Login
           </h2>
-
           <p className="mt-2 text-gray-500">
             Login to continue your order.
           </p>
-
           <button
             onClick={() => navigate("/login")}
             className="mt-5 rounded-xl bg-red-600 px-6 py-3 font-semibold text-white hover:bg-red-700"
@@ -184,59 +181,35 @@ const ReviewOrder = () => {
 
 
   if (cartLoading || addressLoading) {
-
     return (
-
       <div className="flex min-h-screen items-center justify-center">
-
         <p className="text-gray-600">
           Loading your order...
         </p>
-
       </div>
-
     );
-
   }
 
-
-  // =========================
-  // EMPTY CART
-  // =========================
 
   if (!carts || carts.length === 0) {
 
     return (
-
       <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
-
         <div className="text-center">
-
           <HiOutlineShoppingBag className="mx-auto text-6xl text-gray-300" />
-
           <h2 className="mt-4 text-2xl font-bold text-gray-900">
             Your Cart is Empty
           </h2>
-
           <button
             onClick={() => navigate("/")}
             className="mt-5 rounded-xl bg-red-600 px-6 py-3 font-semibold text-white"
           >
             Continue Shopping
           </button>
-
         </div>
-
       </div>
-
     );
-
   }
-
-
-  // =========================
-  // UI
-  // =========================
 
   return (
 
@@ -551,8 +524,8 @@ const ReviewOrder = () => {
                   >
 
                     <img
-                      src={item.food.images?.[0]?.url}
-                      alt={item.food.name}
+                      src={item.fish.images?.[0]?.url}
+                      alt={item.fish.name}
                       className="h-20 w-20 shrink-0 rounded-xl object-cover"
                     />
 
@@ -560,11 +533,11 @@ const ReviewOrder = () => {
                     <div className="min-w-0 flex-1">
 
                       <h3 className="font-semibold text-gray-900">
-                        {item.food.name}
+                        {item.fish.name}
                       </h3>
 
                       <p className="mt-1 text-sm text-gray-500">
-                        ₹{item.food.price} × {item.quantity}
+                        ₹{item.fish.price} × {item.quantity}
                       </p>
 
                     </div>
@@ -576,7 +549,7 @@ const ReviewOrder = () => {
 
                         ₹
                         {(
-                          item.food.price *
+                          item.fish.price *
                           item.quantity
                         ).toFixed(2)}
 

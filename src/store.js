@@ -7,6 +7,7 @@ import wishReducer from './slices/wishSlice'
 import usersReducer from './slices/usersSlice'
 import reviewReducer from './slices/reviewSlice'
 import cartReducer from './slices/cartSlice'
+import addressReducer from './slices/addressSlice'
 
 const reducer = combineReducers({
     fishesState : fishesReducer,
@@ -16,7 +17,8 @@ const reducer = combineReducers({
     wishState : wishReducer,
     usersState : usersReducer,
     reviewsState : reviewReducer,
-    cartState : cartReducer
+    cartState : cartReducer,
+    addressState : addressReducer
 })
 
 const store = configureStore({

@@ -2,18 +2,24 @@ import { createAddressFail, createAddressRequest, createAddressSuccess, getAddre
 import axios from 'axios';
 
 export const addressCreate = (address) => async(dispatch) => {
-    try{
+    try {
         dispatch(createAddressRequest());
         const config = {
-            headers : {
-                'Content-Type' : 'application/json'
+            headers: {
+                'Content-Type': 'application/json'
             }
-        }
-        const { data } = await axios.post('/api/create/address', address, config);
+        };
+        const { data } = await axios.post(
+            '/api/create/address',
+            address,
+            config
+        );
         dispatch(createAddressSuccess(data));
     }
-    catch(error){
-        dispatch(createAddressFail(error.response?.data?.message));
+    catch(error) {
+        dispatch(createAddressFail(
+            error.response?.data?.message
+        ));
     }
 }
 

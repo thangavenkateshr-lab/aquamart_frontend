@@ -51,7 +51,7 @@ const PaymentCheckout = () => {
 
   const subtotal =
     carts?.reduce((total, item) => {
-      return total + item.food.price * item.quantity;
+      return total + item.fish.price * item.quantity;
     }, 0) || 0;
 
   const shippingFee = subtotal >= 500 ? 0 : 40;
@@ -95,10 +95,6 @@ const PaymentCheckout = () => {
       </div>
     );
   }
-
-  // =========================
-  // LOADING
-  // =========================
 
   if (loading) {
     return (
@@ -297,15 +293,11 @@ const PaymentCheckout = () => {
                         : "border-gray-300"
                     }`}
                   >
-
                     {paymentMethod ===
                       "Online Payment" && (
                       <div className="h-2.5 w-2.5 rounded-full bg-red-600" />
                     )}
-
                   </div>
-
-                  {/* ICON */}
 
                   <div
                     className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${
@@ -318,40 +310,27 @@ const PaymentCheckout = () => {
                     <HiOutlineCreditCard className="text-2xl" />
                   </div>
 
-                  {/* CONTENT */}
-
                   <div className="min-w-0 flex-1">
-
                     <h3 className="font-semibold text-gray-900">
                       Online Payment
                     </h3>
-
                     <p className="mt-1 text-sm text-gray-500">
                       Pay securely using UPI, Card or Net Banking
                     </p>
-
                   </div>
-
                   <span className="hidden rounded-lg bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-500 sm:block">
                     ONLINE
                   </span>
-
                 </div>
-
               </button>
-
             </div>
 
             {/* SECURITY */}
 
             <div className="mt-6 rounded-xl border border-green-100 bg-green-50 p-4">
-
               <div className="flex gap-3">
-
                 <HiOutlineCheckCircle className="mt-0.5 shrink-0 text-xl text-green-600" />
-
                 <div>
-
                   <p className="text-sm font-semibold text-green-800">
                     Secure Payment
                   </p>
@@ -434,8 +413,8 @@ const PaymentCheckout = () => {
                   <div className="relative shrink-0">
 
                     <img
-                      src={item.food.images?.[0]?.url}
-                      alt={item.food.name}
+                      src={item.fish.images?.[0]?.url}
+                      alt={item.fish.name}
                       className="h-16 w-16 rounded-xl object-cover"
                     />
 
@@ -448,11 +427,11 @@ const PaymentCheckout = () => {
                   <div className="min-w-0 flex-1">
 
                     <h3 className="truncate text-sm font-semibold text-gray-900">
-                      {item.food.name}
+                      {item.fish.name}
                     </h3>
 
                     <p className="mt-1 text-xs text-gray-500">
-                      ₹{item.food.price} × {item.quantity}
+                      ₹{item.fish.price} × {item.quantity}
                     </p>
 
                   </div>
@@ -460,7 +439,7 @@ const PaymentCheckout = () => {
                   <p className="shrink-0 text-sm font-bold text-gray-900">
                     ₹
                     {(
-                      item.food.price *
+                      item.fish.price *
                       item.quantity
                     ).toFixed(2)}
                   </p>

@@ -20,6 +20,7 @@ import PaymentCheckout from "./components/orders/PaymentCheckout";
 import ReviewOrder from "./components/orders/ReviewOrder";
 import OrdersLayout from "./components/orders/OrdersLayout";
 import OrderSuccess from "./components/orders/OrderSuccess";
+import MyOrders from './components/users/MyOrders';
 function App(){
   useEffect(() => {
     store.dispatch(myProfile());
@@ -39,6 +40,7 @@ function App(){
       <Route path='/login' element={<Login/>}/>
       <Route path='/myProfile' element={<Profile/>}/>
       <Route path='/cart' element={<Cart/>}/>
+      <Route path='/my-orders' element={<MyOrders/>}/>
       </Route>
 
       <Route path='/wishlist' element={<Wishlist/>}/>

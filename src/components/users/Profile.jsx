@@ -51,7 +51,7 @@ const Profile = () => {
             <div>
               <div className="flex items-center gap-3">
                 <FaCrown className="text-yellow-400" size={32}/>
-                <h2 className="text-3xl font-bold">BurgerHut Gold</h2>
+                <h2 className="text-3xl font-bold">AquaMart Gold</h2>
               </div>
               <p className="text-gray-400 mt-4 max-w-xl">
                 Enjoy unlimited free delivery, exclusive discounts,

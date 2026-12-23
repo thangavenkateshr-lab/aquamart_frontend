@@ -105,7 +105,7 @@ const MyOrders = () => {
   if (!isAuthenticate) {
     return (
       <div className="relative min-h-screen overflow-hidden">
-        <div className="fixed inset-0 bg-cover bg-center bg-no-repeat" style={{backgroundImage: "url('/cate1.png')"}}/>
+        <div className="fixed inset-0 bg-cover bg-center bg-no-repeat" style={{backgroundImage: "url('/order.png')"}}/>
         <div className="fixed inset-0 bg-black/75" />
         <div className="relative z-10 flex min-h-screen items-center justify-center px-4">
           <div className="w-full max-w-md rounded-3xl border border-white/10 bg-white/10 p-8 text-center shadow-2xl backdrop-blur-2xl sm:p-10">
@@ -127,7 +127,7 @@ const MyOrders = () => {
   if (error) {
     return (
       <div className="relative min-h-screen overflow-hidden">
-        <div className="fixed inset-0 bg-cover bg-center" style={{backgroundImage: "url('/cate1.png')"}}/>
+        <div className="fixed inset-0 bg-cover bg-center" style={{backgroundImage: "url('/order.png')"}}/>
         <div className="fixed inset-0 bg-black/80" />
         <div className="relative z-10 flex min-h-screen items-center justify-center px-4">
           <div className="w-full max-w-md rounded-3xl border border-red-500/20 bg-white/10 p-8 text-center backdrop-blur-2xl">
@@ -145,7 +145,7 @@ const MyOrders = () => {
   if (loading) {
     return (
       <div className="relative min-h-screen overflow-hidden">
-        <div className="fixed inset-0 bg-cover bg-center" style={{backgroundImage: "url('/cate1.png')",}}/>
+        <div className="fixed inset-0 bg-cover bg-center" style={{backgroundImage: "url('/order.png')",}}/>
         <div className="fixed inset-0 bg-black/80" />
         <div className="relative z-10 flex min-h-screen items-center justify-center">
           <div className="text-center">
@@ -160,7 +160,7 @@ const MyOrders = () => {
   if (!orders || orders.length === 0) {
     return (
       <div className="relative min-h-screen overflow-hidden">
-        <div className="fixed inset-0 bg-cover bg-center bg-no-repeat" style={{backgroundImage: "url('/cate1.png')"}}/>
+        <div className="fixed inset-0 bg-cover bg-center bg-no-repeat" style={{backgroundImage: "url('/order.png')"}}/>
         <div className="fixed inset-0 bg-black/75" />
         <div className="relative z-10 flex min-h-screen items-center justify-center px-4">
           <div className="w-full max-w-lg rounded-3xl border border-white/10 bg-white/10 p-10 text-center shadow-2xl backdrop-blur-2xl">
@@ -189,7 +189,7 @@ const MyOrders = () => {
       <div
         className="fixed inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: "url('/cate1.png')",
+          backgroundImage: "url('/order.png')",
         }}
       />
 

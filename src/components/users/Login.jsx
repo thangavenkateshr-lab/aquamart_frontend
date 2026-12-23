@@ -37,12 +37,12 @@ const Login = () => {
   }, [isAuthenticate, nav])
 
   return (
-    <div className="relative min-h-screen w-full bg-[url('/bg4.png')] bg-cover bg-center bg-no-repeat flex items-center justify-center px-4 py-8">
+    <div className="relative min-h-screen w-full bg-[url('/login1.png')] bg-cover bg-center bg-no-repeat flex items-center justify-center px-4 py-8">
       <div className="absolute inset-0 bg-black/50"></div>
       <div className="relative z-10 w-full max-w-md">
         <div className="rounded-3xl bg-white/20 backdrop-blur p-6 shadow-2xl sm:p-8 md:p-10 mt-10">
           <div className="mb-8 text-center">
-            <h1 className="text-3xl font-extrabold text-white">burger<span className="text-orange-500">Hut</span></h1>
+            <h1 className="text-3xl font-extrabold text-white">Aqua<span className="text-blue-500">Mart</span></h1>
             <h2 className="mt-5 text-2xl font-bold text-white">Welcome Back!</h2>
             <p className="mt-2 text-sm text-gray-300">Login to continue ordering delicious food.</p>
           </div>
@@ -51,31 +51,31 @@ const Login = () => {
               <label htmlFor="email" className="mb-2 block text-sm font-semibold text-white">Email Address</label>
               <div className="relative">
                 <FaRegEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-200" size={16}/>
-                <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Enter your email" className="h-12 w-full rounded-xl border border-gray-200 bg-gray-50/20 pl-11 pr-4 text-sm backdrop-blur text-gray-800 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-100"/>
+                <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Enter your email" className="h-12 w-full rounded-xl border border-gray-200 bg-gray-50/20 pl-11 pr-4 text-sm backdrop-blur text-gray-800 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"/>
               </div>
             </div>
             <div>
               <label htmlFor="password" className="mb-2 block text-sm font-semibold text-white">Password</label>
               <div className="relative">
                 <FaLock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-200" size={15}/>
-                <input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter your password" className="h-12 w-full rounded-xl border border-gray-200 bg-gray-50/20 backdrop-blur pl-11 pr-4 text-sm text-gray-800 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-100"/>
+                <input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter your password" className="h-12 w-full rounded-xl border border-gray-200 bg-gray-50/20 backdrop-blur pl-11 pr-4 text-sm text-gray-800 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"/>
               </div>
             </div>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <input type="checkbox" id="remember" className="h-4 w-4 accent-orange-500"/>
+                <input type="checkbox" id="remember" className="h-4 w-4 accent-blue-500"/>
                 <label htmlFor="remember" className="cursor-pointer text-sm text-gray-500">Remember me</label>
               </div>
-              <button type="button" className="text-sm font-semibold text-orange-500 transition hover:text-orange-600" onClick={() => nav('/change/forgot/password')}>Forgot Password?</button>
+              <button type="button" className="text-sm font-semibold text-blue-500 transition hover:text-blue-600" onClick={() => nav('/change/forgot/password')}>Forgot Password?</button>
             </div>
-            <button type="submit" className="h-12 w-full rounded-xl bg-orange-500 font-semibold text-white shadow-lg shadow-orange-500/20 transition hover:bg-orange-600 active:scale-[0.98]">Login</button>
+            <button type="submit" className="h-12 w-full rounded-xl bg-blue-500 font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:bg-blue-600 active:scale-[0.98]">Login</button>
           </form>
           <div className="mt-7 text-center">
             <p className="text-sm text-white">Don't have an account?{" "}
-              <button type="button" onClick={() => nav("/register")} className="font-semibold text-orange-500 transition hover:text-orange-600">Create Account</button>
+              <button type="button" onClick={() => nav("/register")} className="font-semibold text-blue-500 transition hover:text-blue-600">Create Account</button>
             </p>
           </div>
-          <button type="button" onClick={() => nav("/")}className="mt-5 w-full text-sm text-white transition hover:text-orange-500">← Back to Home</button>
+          <button type="button" onClick={() => nav("/")}className="mt-5 w-full text-sm text-white transition hover:text-blue-500">← Back to Home</button>
         </div>
       </div>
     </div>

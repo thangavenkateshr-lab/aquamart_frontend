@@ -41,7 +41,7 @@ export default function Footer() {
               className="flex-1 min-w-0 bg-transparent px-4 outline-none text-white text-sm"
             />
 
-            <button className="bg-orange-500 hover:bg-orange-600 text-white px-5 py-3 rounded-lg font-semibold flex items-center gap-2 transition">
+            <button className="bg-blue-500 hover:bg-blue-600 text-white px-5 py-3 rounded-lg font-semibold flex items-center gap-2 transition">
               Subscribe <FaArrowRight />
             </button>
           </div>
@@ -58,12 +58,12 @@ export default function Footer() {
           <div>
             <Link to="/" className="flex items-center gap-2 mb-5">
 
-              <div className="w-11 h-11 bg-orange-500 rounded-xl flex items-center justify-center">
+              <div className="w-11 h-11 bg-blue-500 rounded-xl flex items-center justify-center">
                 <FaFish className="text-white text-2xl" />
               </div>
 
               <span className="text-2xl font-extrabold text-white">
-                Aqua<span className="text-orange-500">Mart</span>
+                Aqua<span className="text-blue-500">Mart</span>
               </span>
 
             </Link>
@@ -85,7 +85,7 @@ export default function Footer() {
                 <a
                   key={i}
                   href={link}
-                  className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-orange-500 hover:text-white transition"
+                  className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-blue-500 hover:text-white transition"
                 >
                   <Icon size={17} />
                 </a>
@@ -103,17 +103,17 @@ export default function Footer() {
 
             <ul className="space-y-4 text-sm">
 
-              <li><Link to="/" className="hover:text-orange-400 transition">Home</Link></li>
+              <li><Link to="/" className="hover:text-blue-400 transition">Home</Link></li>
 
-              <li><Link to="/menu" className="hover:text-orange-400 transition">Shop Fishes</Link></li>
+              <li><Link to="/menu" className="hover:text-blue-400 transition">Shop Fishes</Link></li>
 
-              <li><Link to="/categories" className="hover:text-orange-400 transition">Categories</Link></li>
+              <li><Link to="/categories" className="hover:text-blue-400 transition">Categories</Link></li>
 
-              <li><Link to="/cart" className="hover:text-orange-400 transition">My Cart</Link></li>
+              <li><Link to="/cart" className="hover:text-blue-400 transition">My Cart</Link></li>
 
-              <li><Link to="/wishlist" className="hover:text-orange-400 transition">Wishlist</Link></li>
+              <li><Link to="/wishlist" className="hover:text-blue-400 transition">Wishlist</Link></li>
 
-              <li><Link to="/myProfile" className="hover:text-orange-400 transition">My Account</Link></li>
+              <li><Link to="/myProfile" className="hover:text-blue-400 transition">My Account</Link></li>
 
             </ul>
           </div>
@@ -136,7 +136,7 @@ export default function Footer() {
               ].map((item) => (
 
                 <li key={item}>
-                  <a href="#" className="hover:text-orange-400 transition">
+                  <a href="#" className="hover:text-blue-400 transition">
                     {item}
                   </a>
                 </li>
@@ -155,21 +155,21 @@ export default function Footer() {
             <div className="space-y-5 text-sm">
 
               <div className="flex gap-3">
-                <FaMapMarkerAlt className="text-orange-500 shrink-0 text-lg" />
+                <FaMapMarkerAlt className="text-blue-500 shrink-0 text-lg" />
                 <p className="text-gray-400">
                   Chennai, Tamil Nadu, India
                 </p>
               </div>
 
               <div className="flex gap-3">
-                <FaPhoneAlt className="text-orange-500 shrink-0 text-lg" />
+                <FaPhoneAlt className="text-blue-500 shrink-0 text-lg" />
                 <p className="text-gray-400">
                   +91 XXXXX XXXXX
                 </p>
               </div>
 
               <div className="flex gap-3">
-                <FaEnvelope className="text-orange-500 shrink-0 text-lg" />
+                <FaEnvelope className="text-blue-500 shrink-0 text-lg" />
                 <p className="text-gray-400 break-all">
                   support@aquamart.com
                 </p>
@@ -184,7 +184,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 border-y border-white/10 py-9 mt-14">
 
           <div className="flex items-center gap-4">
-            <FaTruck className="text-orange-500 text-3xl shrink-0" />
+            <FaTruck className="text-blue-500 text-3xl shrink-0" />
             <div>
               <h4 className="text-white font-semibold text-sm">Fast Delivery</h4>
               <p className="text-gray-500 text-xs mt-1">Quick doorstep delivery</p>
@@ -192,7 +192,7 @@ export default function Footer() {
           </div>
 
           <div className="flex items-center gap-4">
-            <FaShieldAlt className="text-orange-500 text-3xl shrink-0" />
+            <FaShieldAlt className="text-blue-500 text-3xl shrink-0" />
             <div>
               <h4 className="text-white font-semibold text-sm">Secure Payments</h4>
               <p className="text-gray-500 text-xs mt-1">100% secure checkout</p>
@@ -200,7 +200,7 @@ export default function Footer() {
           </div>
 
           <div className="flex items-center gap-4">
-            <FaHeadset className="text-orange-500 text-3xl shrink-0" />
+            <FaHeadset className="text-blue-500 text-3xl shrink-0" />
             <div>
               <h4 className="text-white font-semibold text-sm">Customer Support</h4>
               <p className="text-gray-500 text-xs mt-1">We're here to help</p>
@@ -218,9 +218,9 @@ export default function Footer() {
 
           <p className="text-xs text-gray-500 flex items-center gap-2">
             Made with
-            <FaHeart className="text-orange-500" />
+            <FaHeart className="text-blue-500" />
             for Ocean Lovers
-            <MdWaves className="text-orange-500 text-lg" />
+            <MdWaves className="text-blue-500 text-lg" />
           </p>
 
         </div>

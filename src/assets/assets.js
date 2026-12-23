@@ -1,7 +1,7 @@
 import bg from "./wallpaper1.jpg";
 import bg1 from "./bg1.png"
 import bg2 from "./bg2.png"
-import login from './login.png'
+import login from './login.png';
 
 export const assets = {bg, bg1, bg2};
 

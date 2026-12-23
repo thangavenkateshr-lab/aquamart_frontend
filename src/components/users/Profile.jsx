@@ -43,7 +43,7 @@ const Profile = () => {
               </div>
             </div>
           </div>
-          <button className="bg-blue-500 hover:bg-blue-600 px-6 py-3 rounded-xl font-semibold transition" onClick={() => nav('/edit/profile')}>Edit Profile</button>
+          <button className="bg-blue-500 hover:bg-blue-600 px-6 py-3 rounded-xl font-semibold transition" onClick={() => nav('/myprofile/update')}>Edit Profile</button>
         </div>
         <ProfileParts/>
         <div className="rounded-3xl overflow-hidden bg-linear-to-r from-blue-500 via-blue-600 to-yellow-500 p-1">

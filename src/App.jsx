@@ -21,6 +21,10 @@ import ReviewOrder from "./components/orders/ReviewOrder";
 import OrdersLayout from "./components/orders/OrdersLayout";
 import OrderSuccess from "./components/orders/OrderSuccess";
 import MyOrders from './components/users/MyOrders';
+import ProfileUpdate from './components/users/ProfileUpdate';
+import PasswordUpdate from './components/users/PasswordUpdate';
+import ForgotPassword from './components/users/ForgotPassword';
+import ResetPassword from './components/users/ResetPassword';
 function App(){
   useEffect(() => {
     store.dispatch(myProfile());
@@ -41,6 +45,10 @@ function App(){
       <Route path='/myProfile' element={<Profile/>}/>
       <Route path='/cart' element={<Cart/>}/>
       <Route path='/my-orders' element={<MyOrders/>}/>
+      <Route path='/myprofile/update' element={<><ProfileUpdate/></>}/>
+        <Route path='/password/update' element={<><PasswordUpdate/></>}/>
+        <Route path='/password/forgot' element={<><ForgotPassword/></>}/>
+        <Route path='password/reset/:token' element={<><ResetPassword/></>}/>
       </Route>
 
       <Route path='/wishlist' element={<Wishlist/>}/>

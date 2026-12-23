@@ -1,4 +1,4 @@
-import { changePasswordFail, changePasswordRequest, changePasswordSuccess, clearAuthError, forgotPasswordFail, forgotPasswordRequest, forgotPasswordSuccess, loadUserFail, loadUserRequest, loadUserSuccess, loginUserFail, loginUserRequest, loginUserSuccess, logoutUserFail, logoutUserRequest, logoutUserSuccess, registerUserFail, registerUserRequest, registerUserSuccess, resetPasswordFail, resetPasswordRequest, resetPasswordSuccess } from '../slices/authSlice';
+import { changePasswordFail, changePasswordRequest, changePasswordSuccess, clearAuthError, forgotPasswordFail, forgotPasswordRequest, forgotPasswordSuccess, loadUserFail, loadUserRequest, loadUserSuccess, loginUserFail, loginUserRequest, loginUserSuccess, logoutUserFail, logoutUserRequest, logoutUserSuccess, registerUserFail, registerUserRequest, registerUserSuccess, resetPasswordFail, resetPasswordRequest, resetPasswordSuccess, updateProfileRequest, updateProfileSuccess, updateProfileFail, resetUpdateProfile } from '../slices/authSlice';
 import axios from 'axios';
 
 export const userRegister = (formData) => async(dispatch) => {
@@ -60,7 +60,7 @@ export const myProfile = () => async(dispatch) => {
     }
 }
 
-export const passwordForgot = (email) => async(dispatch) => {
+export const forgotPassword = (email) => async(dispatch) => {
     try{
         dispatch(forgotPasswordRequest());
         await axios.post('/api/password/forgot', {email});
@@ -71,7 +71,7 @@ export const passwordForgot = (email) => async(dispatch) => {
     }
 }
 
-export const passwordReset = (token, formData) => async(dispatch) => {
+export const resetPassword = (token, formData) => async(dispatch) => {
     try{
         dispatch(resetPasswordRequest());
         await axios.post(`/api/password/reset/${token}`, formData);
@@ -82,7 +82,7 @@ export const passwordReset = (token, formData) => async(dispatch) => {
     }
 }
 
-export const passwordChange = (formData) => async(dispatch) => {
+export const updatePassword = (formData) => async(dispatch) => {
     try{
         dispatch(changePasswordRequest());
         const config = {
@@ -97,6 +97,30 @@ export const passwordChange = (formData) => async(dispatch) => {
         dispatch(changePasswordFail(error.response.data.message));
     }
 }
+
+export const clearUpdatePassword = () => (dispatch) => {
+    dispatch(resetUpdatePassword());
+};
+
+export const updateProfile = (userData) => async(dispatch) => {
+    try{
+        dispatch(updateProfileRequest());
+        const config = {
+            headers : {
+                'Content-Type':'application/json'
+            }
+        }
+        const { data } = await axios.put('/api/update/profile', userData, config);
+        dispatch(updateProfileSuccess(data));
+    }
+    catch(error){
+        dispatch(updateProfileFail(error.response.data.message));
+    }
+}
+
+export const clearUpdateProfile = () => (dispatch) => {
+    dispatch(resetUpdateProfile());
+};
 
 export const clearAuthErrors = () => async(dispatch) => {
     dispatch(clearAuthError());

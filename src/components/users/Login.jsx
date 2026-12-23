@@ -66,7 +66,7 @@ const Login = () => {
                 <input type="checkbox" id="remember" className="h-4 w-4 accent-blue-500"/>
                 <label htmlFor="remember" className="cursor-pointer text-sm text-gray-500">Remember me</label>
               </div>
-              <button type="button" className="text-sm font-semibold text-blue-500 transition hover:text-blue-600" onClick={() => nav('/change/forgot/password')}>Forgot Password?</button>
+              <button type="button" className="text-sm font-semibold text-blue-500 transition hover:text-blue-600" onClick={() => nav('/password/forgot')}>Forgot Password?</button>
             </div>
             <button type="submit" className="h-12 w-full rounded-xl bg-blue-500 font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:bg-blue-600 active:scale-[0.98]">Login</button>
           </form>

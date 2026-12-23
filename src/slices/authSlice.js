@@ -132,6 +132,33 @@ const authSlice = createSlice({
                 error : action.payload
             }
         },
+        updateProfileRequest(state, action){
+            return {
+                ...state,
+                loading : true
+            }
+        },
+        updateProfileSuccess(state, action){
+            return {
+                ...state,
+                loading : false,
+                isUpdated : true,
+                user : action.payload.user
+            }
+        },
+        updateProfileFail(state, action){
+            return { 
+                ...state,
+                loading : false,
+                error : action.payload
+            }
+        },
+        resetUpdateProfile(state, action){
+            return {
+                ...state,
+                isUpdated : false
+            }
+        },
         changePasswordRequest(state, action){
             return{
                 ...state,
@@ -183,7 +210,11 @@ export const { registerUserRequest,
     changePasswordRequest,
     changePasswordSuccess,
     changePasswordFail,
-    clearAuthError
+    clearAuthError,
+    updateProfileRequest,
+    updateProfileSuccess,
+    updateProfileFail,
+    resetUpdateProfile
  } = actions;
 
  export default reducer;

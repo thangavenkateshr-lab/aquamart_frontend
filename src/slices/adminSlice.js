@@ -7,8 +7,8 @@ const adminSlice = createSlice({
         error : null,
         adminOrders : [],
         editOrder : {},
-        adminFoods : [],
-        editFood : {}
+        adminFishes : [],
+        editFish : {}
     },
     reducers : {
         getAllOrdersRequest(state, action){
@@ -51,59 +51,59 @@ const adminSlice = createSlice({
                 error : action.payload
             }
         },
-        getAllFoodsAdminRequest(state, action){
+        getAllFishesAdminRequest(state, action){
             return {
                 ...state,
                 loading : true
             }
         },
-        getAllFoodsAdminSuccess(state, action){
+        getAllFishesAdminSuccess(state, action){
             return {
                 ...state,
                 loading : false,
-                adminFoods : action.payload.foods
+                adminFishs : action.payload.Fishs
             }
         },
-        getAllFoodsAdminFail(state, action){
+        getAllFishesAdminFail(state, action){
             return {
                 ...state,
                 loading : false,
                 error : action.payload
             }
         },
-        editFoodRequest(state, action){
+        editFishRequest(state, action){
             return {
                 ...state,
                 loading : true
             }
         },
-        editFoodSuccess(state, action){
+        editFishSuccess(state, action){
             return {
                 ...state,
                 loading : false,
-                editFood : action.payload.food
+                editFish : action.payload.Fish
             }
         },
-        editFoodFail(state, action){
+        editFishFail(state, action){
             return {
                 ...state,
                 loading : false,
                 error : action.payload
             }
         },
-        deleteFoodRequest(state, action){
+        deleteFishRequest(state, action){
             return {
                 ...state,
                 loading : true
             }
         },
-        deleteFoodSuccess(state, action){
+        deleteFishSuccess(state, action){
             return {
                 ...state,
                 loading : false
             }
         },
-        deleteFoodFail(state, action){
+        deleteFishFail(state, action){
             return {
                 ...state,
                 loading : false,
@@ -121,15 +121,15 @@ const adminSlice = createSlice({
 
 const { actions, reducer } = adminSlice;
 export const { 
-    getAllFoodsAdminRequest,
-    getAllFoodsAdminSuccess,
-    getAllFoodsAdminFail,
-    editFoodRequest,
-    editFoodSuccess,
-    editFoodFail,
-    deleteFoodRequest,
-    deleteFoodSuccess,
-    deleteFoodFail,
+    getAllFishsAdminRequest,
+    getAllFishsAdminSuccess,
+    getAllFishsAdminFail,
+    editFishRequest,
+    editFishSuccess,
+    editFishFail,
+    deleteFishRequest,
+    deleteFishSuccess,
+    deleteFishFail,
     getAllOrdersRequest,
     getAllOrdersSuccess,
     getAllOrdersFail,

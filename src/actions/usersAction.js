@@ -4,7 +4,7 @@ import { getAllUsersFail, getAllUsersRequest, getAllUsersSuccess } from '../slic
 export const allUsersGet = () => async(dispatch) => {
     try{
         dispatch(getAllUsersRequest());
-        const { data } = await axios.get('/api/users');
+        const { data } = await axios.get('/api/get/users');
         dispatch(getAllUsersSuccess(data))
     }
     catch(error){

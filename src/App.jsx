@@ -26,6 +26,11 @@ import ProfileUpdate from './components/users/ProfileUpdate';
 import PasswordUpdate from './components/users/PasswordUpdate';
 import ForgotPassword from './components/users/ForgotPassword';
 import ResetPassword from './components/users/ResetPassword';
+import AdminLayout from './components/admin/AdminLayout';
+import DashBoard from './components/admin/DashBoard'
+import FishTable from './components/admin/FishTable';
+import CreateFish from './components/admin/CreateFish';
+import UsersTable from './components/admin/UserTable';
 function App(){
   useEffect(() => {
     store.dispatch(myProfile());
@@ -62,6 +67,13 @@ function App(){
       </Route>
 
       <Route path="/order-success/:id" element={<OrderSuccess />}/>
+
+      <Route element={<AdminLayout/>}>
+      <Route path='/admin/dashboard' element={<DashBoard/>}/>
+      <Route path='/admin/fishes' element={<FishTable/>}/>
+      <Route path='/admin/create/fish' element={<CreateFish/>}/>
+      <Route path='admin/users' element={<UsersTable/>}/>
+      </Route>
     </Routes>
     </BrowserRouter>
     </HelmetProvider>

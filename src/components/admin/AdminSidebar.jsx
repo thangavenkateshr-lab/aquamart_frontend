@@ -1,7 +1,7 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { MdDashboard } from "react-icons/md";
 import { LuUsers } from "react-icons/lu";
-import { IoFastFoodSharp } from "react-icons/io5";
+import { IoFish } from "react-icons/io5";
 import { IoMdAddCircleOutline } from "react-icons/io";
 import { FiShoppingBag, FiLogOut } from "react-icons/fi";
 
@@ -20,12 +20,12 @@ const AdminSidebar = () => {
       icon: <LuUsers size={21} />,
     },
     {
-      name: "Foods",
+      name: "Fishes",
       path: "/admin/fishes",
-      icon: <IoFastFoodSharp size={21} />,
+      icon: <IoFish size={21} />,
     },
     {
-      name: "Add Food",
+      name: "Add Fish",
       path: "/admin/create/fish",
       icon: <IoMdAddCircleOutline size={22} />,
     },
@@ -38,7 +38,6 @@ const AdminSidebar = () => {
 
   return (
     <aside className="hidden lg:flex w-[260px] h-screen flex-col bg-[#111111] border-r border-white/10 text-white">
-      {/* ================= LOGO ================= */}
       <div className="px-6 py-5">
         <div
           onClick={() => nav("/")}

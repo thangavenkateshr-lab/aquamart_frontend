@@ -31,6 +31,7 @@ import DashBoard from './components/admin/DashBoard'
 import FishTable from './components/admin/FishTable';
 import CreateFish from './components/admin/CreateFish';
 import UsersTable from './components/admin/UserTable';
+import OrdersTable from './components/admin/OrdersTable';
 function App(){
   useEffect(() => {
     store.dispatch(myProfile());
@@ -52,7 +53,10 @@ function App(){
       <Route path='/myProfile' element={<Profile/>}/>
       <Route path='/cart' element={<Cart/>}/>
       <Route path='/my-orders' element={<MyOrders/>}/>
-      <Route path='/myprofile/update' element={<><ProfileUpdate/></>}/>
+      </Route>
+
+      <Route element={<OrdersLayout/>}>
+        <Route path='/myprofile/update' element={<><ProfileUpdate/></>}/>
         <Route path='/password/update' element={<><PasswordUpdate/></>}/>
         <Route path='/password/forgot' element={<><ForgotPassword/></>}/>
         <Route path='password/reset/:token' element={<><ResetPassword/></>}/>
@@ -73,6 +77,7 @@ function App(){
       <Route path='/admin/fishes' element={<FishTable/>}/>
       <Route path='/admin/create/fish' element={<CreateFish/>}/>
       <Route path='admin/users' element={<UsersTable/>}/>
+      <Route path='/admin/orders' element={<OrdersTable/>}/>
       </Route>
     </Routes>
     </BrowserRouter>

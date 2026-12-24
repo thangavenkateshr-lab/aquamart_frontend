@@ -36,7 +36,7 @@ const ResetPassword = () => {
       toast(error,{
         type : 'error',
         position : 'bottom-center',
-        onOpen : () => {dispatch(clearAuthError())}
+        onOpen : () => {dispatch(clearAuthErrors())}
       })
     }
   } , [isAuthenticate,dispatch,error])

@@ -121,9 +121,9 @@ const adminSlice = createSlice({
 
 const { actions, reducer } = adminSlice;
 export const { 
-    getAllFishsAdminRequest,
-    getAllFishsAdminSuccess,
-    getAllFishsAdminFail,
+    getAllFishesAdminRequest,
+    getAllFishesAdminSuccess,
+    getAllFishesAdminFail,
     editFishRequest,
     editFishSuccess,
     editFishFail,

@@ -207,9 +207,9 @@ export const SingleFish = () => {
                             )}
                         </div>
                         <div className="flex items-center gap-4 mt-6">
-                            <button onClick={decreaseQuantity} className="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white">-</button>
+                            <button disabled={quantity == 1} onClick={decreaseQuantity} className="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white">-</button>
                             <div className="px-4 py-2 rounded-xl bg-white text-gray-600">{quantity}</div>
-                            <button onClick={increaseQuantity} className="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white">+</button>
+                            <button disabled={quantity == fish?.stock} onClick={increaseQuantity} className="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white">+</button>
                         </div>
                         <div className="flex flex-wrap gap-3 mt-6">
                             <div className="bg-gray-900 border border-gray-800 px-4 py-2 rounded-xl">

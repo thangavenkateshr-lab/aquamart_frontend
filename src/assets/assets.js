@@ -1,9 +1,12 @@
 import bg from "./wallpaper1.jpg";
 import bg1 from "./bg1.png"
 import bg2 from "./bg2.png"
-import login from './login.png';
+import cate1 from "./cate1.jpg"
+import cate2 from "./cate2.jpg"
+import cate3 from "./cate3.jpg"
+import cate4 from "./cate4.jpg"
 
-export const assets = {bg, bg1, bg2};
+export const assets = {bg, bg1, bg2, cate1, cate2, cate3, cate4};
 
 export const profiles = [
     {

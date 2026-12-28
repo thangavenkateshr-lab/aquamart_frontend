@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { assets } from "../../assets/assets";
 
 const Category = () => {
     const nav = useNavigate();
@@ -23,7 +24,7 @@ const Category = () => {
                     className="w-full md:w-1/2 h-64 sm:h-80 md:h-96 lg:h-130 overflow-hidden rounded-xl group relative cursor-pointer"
                 >
                     <img
-                        src="https://www.aquafanat.com.ua/uploads/news/news-4cwUwQ0J1t.jpg"
+                        src={assets.cate1}
                         alt="Fighter Fish"
                         className="w-full brightness-90 hover:brightness-100 h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-in-out"
                     />
@@ -50,7 +51,7 @@ const Category = () => {
                         className="w-full h-56 sm:h-64 md:h-1/2 overflow-hidden rounded-xl group relative cursor-pointer"
                     >
                         <img
-                            src="https://images.ctfassets.net/v2ttxn7xhtad/34q0xqczlpwRz2cqbXcYyd/0d7fb095cf4d925c5b62fbaf10b455a2/Zoetwatervissen_6.jpg"
+                            src= {assets.cate2}
                             alt="Goldfish"
                             className="brightness-90 hover:brightness-100 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-in-out"
                         />
@@ -74,7 +75,7 @@ const Category = () => {
                             className="w-1/2 h-full overflow-hidden rounded-xl group relative cursor-pointer"
                         >
                             <img
-                                src="https://storage.chictrip.com.tw/poi/012bf50e-040d-4ce0-80b9-710bc1dae9f8.jpg"
+                                src= {assets.cate3}
                                 alt="Fresh Crabs"
                                 className="brightness-90 hover:brightness-100 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-in-out"
                             />
@@ -95,7 +96,7 @@ const Category = () => {
                             className="w-1/2 h-full overflow-hidden rounded-xl group relative cursor-pointer"
                         >
                             <img
-                                src="https://www.aquaticsworld.co.uk/wp-content/uploads/2018/04/The-Best-Tropical-Aquarium-Fish-for-Beginners.jpg"
+                                src= {assets.cate4}
                                 alt="Tropical Aquarium Fish"
                                 className="brightness-90 hover:brightness-100 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-in-out"
                             />
